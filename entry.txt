@@ -1,4 +1,4 @@
-Find invoices the bank never paid (Excel 365 / Sheets)
+Find invoices the bank never paid (Excel 365; in Sheets drop the ,"All matched" part)
 =FILTER(A2:A1000,(A2:A1000<>"")*ISNA(MATCH(A2:A1000,C2:C1000,0)),"All matched")
 Paste in E2. Use it at month-end instead of ticking two lists against each other by eye: every invoice number in A with no twin in the paid list C spills into E, top to bottom.
 A invoice | C paid
