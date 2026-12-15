@@ -1,0 +1,15 @@
+Find invoices the bank never paid (Excel 365 / Sheets)
+=FILTER(A2:A1000,(A2:A1000<>"")*ISNA(MATCH(A2:A1000,C2:C1000,0)),"All matched")
+Paste in E2. Use it at month-end instead of ticking two lists against each other by eye: every invoice number in A with no twin in the paid list C spills into E, top to bottom.
+A invoice | C paid
+104 | 105
+105 | 109
+106 | 104
+107 |
+108 | 108
+E2:E3 spills: 106, then 107. If nothing is missing you get the words All matched instead of an error.
+Checklist:
+- Both lists must live inside rows 2:1000; a payment pasted at row 1001 is invisible and its invoice looks unpaid.
+- IDs must be the same type on both sides: the number 104 never matches the text "104", so convert imported IDs with VALUE or Paste Special > Multiply by 1.
+- Keep column E empty below E2 or Excel answers #SPILL! and shows nothing.
+- A duplicated invoice number is listed once per copy, and * or ? inside a text ID acts as a wildcard in MATCH.
